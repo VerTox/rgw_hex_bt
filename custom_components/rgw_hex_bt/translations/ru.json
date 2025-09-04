@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Добавить устройство MeRGBW Hexagon BT",
+        "description": "Выберете действие для найденного устройства",
+        "data": {
+          "action": "Действие"
+        },
+        "data_description": {
+          "action": "Выберите действие для этого устройства"
+        }
+      },
+      "user": {
+        "title": "Добавить устройство MeRGBW Hexagon BT вручную",
+        "description": "Выберите обнаруженное устройство или введите адрес вручную",
+        "data": {
+          "address": "Bluetooth адрес",
+          "name": "Имя устройства"
+        },
+        "data_description": {
+          "address": "MAC адрес устройства",
+          "name": "Понятное имя для устройства"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Устройство уже настроено",
+      "ignored": "Настройка устройства была проигнорирована"
+    }
+  },
+  "system_health": {
+    "binding_instruction": "Для привязки удерживайте кнопку на контроллере ~3 сек и отпустите",
+    "binding_title": "MeRGBW Hexagon BT — привязка",
+    "binding_success": "Привязка успешна!",
+    "binding_failed": "Привязка не удалась",
+    "device_not_bound": "Устройство ещё не привязано, управление невозможно",
+    "heartbeat_sent": "Heartbeat отправлен",
+    "status_updated": "Статус обновлён: {status}",
+    "device_unbind_continue": "Устройство ещё не привязано, продолжаем попытки...",
+    "binding_timeout": "Таймаут привязки!",
+    "unknown_bind_status": "Неизвестный статус привязки: {status}",
+    "bind_command_sent": "Отправлена команда bind #{attempt}",
+    "connected_to": "Подключено к {address}",
+    "connection_error": "Ошибка в connection_manager: {error}",
+    "bind_error": "Ошибка при отправке bind: {error}",
+    "heartbeat_error": "Heartbeat failed: {error}",
+    "turn_on_error": "Turn on failed: {error}",
+    "turn_off_error": "Turn off failed: {error}"
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Настройки MeRGBW Hexagon BT",
+        "description": "Настроить параметры устройства"
+      }
+    }
+  }
+}

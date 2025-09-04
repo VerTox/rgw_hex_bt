@@ -8,7 +8,7 @@ from homeassistant.components.bluetooth import (
 )
 
 from .const import (
-    DOMAIN, SERVICE_UUID,
+    DOMAIN, SERVICE_UUID, ADV_UUID,
     CONF_ADDRESS, CONF_NAME,
 )
 
@@ -21,10 +21,7 @@ class RGWHexBTConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         name = discovery_info.name or f"RGW Hex {address[-5:]}"
         await self.async_set_unique_id(address.upper(), raise_on_progress=False)
 
-        if self._async_current_entries():
-            for e in self._async_current_entries():
-                if e.unique_id == address.upper():
-                    return self.async_abort(reason="already_configured")
+        self._abort_if_unique_id_configured()
 
         self._discovery = {"address": address, "name": name}
         return await self.async_step_bluetooth_confirm()
@@ -36,17 +33,19 @@ class RGWHexBTConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         if user_input is not None:
             if user_input.get("action") == "ignore":
-                return self.async_abort(reason="ignored")
+                await self.async_set_unique_id(address.upper())
+                return self.async_abort(reason="ignored") 
 
             return self.async_create_entry(
                 title=name,
                 data={CONF_ADDRESS: address, CONF_NAME: name},
             )
 
+        # Show confirmation form
         schema = vol.Schema({
             vol.Required("action", default="add"): vol.In({
-                "add": f"Добавить {name} ({address})",
-                "ignore": "Игнорировать это устройство",
+                "add": f"Add {name} ({address})",
+                "ignore": "Ignore this device",
             })
         })
         return self.async_show_form(step_id="bluetooth_confirm", data_schema=schema)
@@ -56,7 +55,8 @@ class RGWHexBTConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         devices = []
         for info in async_discovered_service_info(self.hass):
-            if SERVICE_UUID.lower() in {s.lower() for s in (info.service_uuids or [])}:
+            service_uuids = {s.lower() for s in (info.service_uuids or [])}
+            if SERVICE_UUID.lower() in service_uuids or ADV_UUID.lower() in service_uuids:
                 name = info.name or info.device.address
                 devices.append((name, info.device.address))
 

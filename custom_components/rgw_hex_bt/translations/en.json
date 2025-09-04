@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Add MeRGBW Hexagon BT device",
+        "description": "Сhoose an action for this device",
+        "data": {
+          "action": "Action"
+        },
+        "data_description": {
+          "action": "Choose an action for this device"
+        }
+      },
+      "user": {
+        "title": "Add MeRGBW Hexagon BT device manually",
+        "description": "Select a discovered device or enter address manually",
+        "data": {
+          "address": "Bluetooth address",
+          "name": "Device name"
+        },
+        "data_description": {
+          "address": "MAC address of the device",
+          "name": "Friendly name for the device"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Device is already configured",
+      "ignored": "Device setup was ignored"
+    }
+  },
+  "system_health": {
+    "binding_instruction": "To bind the device, hold any button on the controller for ~3 seconds and release",
+    "binding_title": "MeRGBW Hexagon BT — Binding",
+    "binding_success": "Binding successful!",
+    "binding_failed": "Binding failed",
+    "device_not_bound": "Device not bound yet, cannot control",
+    "heartbeat_sent": "Heartbeat sent",
+    "status_updated": "Status updated: {status}",
+    "device_unbind_continue": "Device not bound yet, continuing attempts...",
+    "binding_timeout": "Binding timeout!",
+    "unknown_bind_status": "Unknown binding status: {status}",
+    "bind_command_sent": "Bind command #{attempt} sent",
+    "connected_to": "Connected to {address}",
+    "connection_error": "Connection manager error: {error}",
+    "bind_error": "Bind command error: {error}",
+    "heartbeat_error": "Heartbeat failed: {error}",
+    "turn_on_error": "Turn on failed: {error}",
+    "turn_off_error": "Turn off failed: {error}"
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "MeRGBW Hexagon BT Options",
+        "description": "Configure device options"
+      }
+    }
+  }
+}

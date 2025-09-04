@@ -23,7 +23,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
     if not ble_device:
         _LOGGER.warning("BLE device %s not currently discoverable", address)
 
-    # Платформы
+    # Setup platforms
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     return True

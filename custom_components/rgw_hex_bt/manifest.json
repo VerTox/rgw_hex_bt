@@ -1,8 +1,8 @@
 {
   "domain": "rgw_hex_bt",
-  "name": "RGW Hex BT",
-  "version": "0.1.0",
-  "documentation": "https://example.com/rgw_hex_bt",
+  "name": "MeRGBW Hexagon BT",
+  "version": "1.0.0",
+  "documentation": "https://github.com/VerTox/rgw_hex_bt",
   "requirements": [
     "bleak>=0.21.1"
   ],
@@ -21,5 +21,6 @@
     {
       "service_uuid": "0000fff0-0000-1000-8000-00805f9b34fb"
     }
-  ]
+  ],
+  "loggers": ["custom_components.rgw_hex_bt"]
 }

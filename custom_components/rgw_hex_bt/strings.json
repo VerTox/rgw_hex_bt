@@ -1,0 +1,40 @@
+{
+  "config": {
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Add MeRGBW Hexagon BT device",
+        "description": "Found device: {name} ({address})",
+        "data": {
+          "action": "Action"
+        },
+        "data_description": {
+          "action": "Choose an action for this device"
+        }
+      },
+      "user": {
+        "title": "Add MeRGBW Hexagon BT device manually",
+        "description": "Select a discovered device or enter address manually",
+        "data": {
+          "address": "Bluetooth address",
+          "name": "Device name"
+        },
+        "data_description": {
+          "address": "MAC address of the device",
+          "name": "Friendly name for the device"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Device is already configured",
+      "ignored": "Device setup was ignored"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "MeRGBW Hexagon BT Options",
+        "description": "Configure device options"
+      }
+    }
+  }
+}
