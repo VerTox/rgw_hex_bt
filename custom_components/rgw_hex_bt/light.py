@@ -146,12 +146,10 @@ class RGWHexLight(LightEntity, RestoreEntity):
                 except asyncio.CancelledError:
                     pass
 
-        if self._client and self._client.is_connected:
-            await self._client.disconnect()
+        await self._disconnect()
 
         self._bind_task = None
         self._hb_task = None
-        self._client = None
 
     async def _connection_manager(self):
         while not self._stopping:
@@ -186,13 +184,13 @@ class RGWHexLight(LightEntity, RestoreEntity):
             _LOGGER.debug("Connected to %s", self._address)
 
     async def _disconnect(self):
-        if self._client:
+        client, self._client = self._client, None
+        if client:
+            # bleak keeps the per-connection D-Bus bus open until disconnect(), even after the device drops the link
             try:
-                if self._client.is_connected:
-                    await self._client.disconnect()
-            except Exception:
-                pass
-            self._client = None
+                await client.disconnect()
+            except Exception as e:
+                _LOGGER.debug("Disconnect error: %s", e)
 
     async def _t(self, hass, key: str, default: str = "") -> str:
         lang = hass.config.language or "en"
