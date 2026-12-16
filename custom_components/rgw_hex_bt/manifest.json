@@ -1,7 +1,7 @@
 {
   "domain": "rgw_hex_bt",
   "name": "MeRGBW Hexagon BT",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "documentation": "https://github.com/VerTox/rgw_hex_bt",
   "requirements": [
     "bleak>=0.21.1"
